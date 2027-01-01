@@ -1,0 +1,6 @@
+{:paths ["src"]
+ :deps {org.clojure/clojurescript {:mvn/version "1.11.132"}
+        funcool/promesa {:mvn/version "12.0.1"}
+        promesa-patch-cljs/promesa-patch-cljs {:local/root "../promesa-patch-cljs"}
+        structured-errors-cljs/structured-errors-cljs {:local/root "../structured-errors-cljs"}
+        key-case-cljs/key-case-cljs {:local/root "../key-case-cljs"}}}

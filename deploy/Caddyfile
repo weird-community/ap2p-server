@@ -1,0 +1,27 @@
+{
+	log default {
+		output discard
+	}
+}
+
+{$AP2P_HOST:p2p.example.com} {
+	# Zero client-IP logging to stdout or disk.
+	log {
+		output discard
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	request_body {
+		max_size 68MB
+	}
+
+	reverse_proxy ap2p-server:9020 {
+		# Forward client IP strictly in-memory for per-IP rate limits.
+		header_up X-Real-IP {remote_host}
+	}
+}

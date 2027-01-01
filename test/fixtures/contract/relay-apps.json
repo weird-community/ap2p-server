@@ -1,0 +1,30 @@
+{
+  "node": {
+    "hostname": "p2p.example.com",
+    "idle_stop_min": 30,
+    "max_active_hosts": 50
+  },
+  "apps": {
+    "app-full": {
+      "port": 9100,
+      "seed": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hosts": [
+        "*.wild.customer.example",
+        "chat.customer.example",
+        "chat.example.com"
+      ],
+      "origins": [
+        "https://chat.example.com",
+        "*.example.com"
+      ],
+      "limits": {
+        "max_reservations": 128,
+        "max_circuits": 64,
+        "circuit_duration_sec": 3600,
+        "circuit_data_mb": 512,
+        "max_bytes_per_sec": 262144,
+        "max_conns_per_ip": 20
+      }
+    }
+  }
+}

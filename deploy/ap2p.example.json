@@ -1,0 +1,45 @@
+{
+  "secret": "REPLACE_WITH_LONG_RANDOM_SECRET",
+  "node": {
+    "hostname": "p2p.example.com",
+    "idle_stop_min": 15,
+    "max_active_hosts": 0,
+    "max_disk_bytes": 0
+  },
+  "turn": {
+    "realm": "turn.example.com",
+    "ttl": 3600,
+    "urls": [
+      "stun:turn.example.com:3478",
+      "turn:turn.example.com:3478?transport=udp",
+      "turn:turn.example.com:3478?transport=tcp"
+    ]
+  },
+  "apps": {
+    "default": {
+      "hosts": ["p2p.example.com"],
+      "origins": [],
+      "relay": {
+        "enabled": true
+      },
+      "mailbox": {
+        "enabled": true,
+        "open_mint": false,
+        "limits": {
+          "ttl_hours": 24,
+          "max_mb": 256,
+          "max_message_kb": 64
+        }
+      },
+      "pins": {
+        "enabled": true,
+        "open_mint": false,
+        "limits": {
+          "ttl_hours": 168,
+          "max_mb": 512,
+          "max_car_mb": 32
+        }
+      }
+    }
+  }
+}

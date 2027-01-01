@@ -1,0 +1,38 @@
+{
+  "node": {
+    "secret": "0123456789abcdef0123456789abcdef",
+    "max_disk_bytes": 1073741824
+  },
+  "apps": {
+    "app-full": {
+      "hosts": [
+        "*.wild.customer.example",
+        "chat.customer.example",
+        "chat.example.com"
+      ],
+      "origins": [
+        "https://chat.example.com",
+        "*.example.com"
+      ],
+      "open_mint": false,
+      "limits": {
+        "mailbox_ttl_hours": 72,
+        "mailbox_max_mb": 512,
+        "mailbox_max_message_kb": 128
+      }
+    },
+    "app-held": {
+      "hosts": [
+        "held.example.com"
+      ],
+      "origins": [],
+      "open_mint": true,
+      "limits": {
+        "mailbox_ttl_hours": 0,
+        "mailbox_max_mb": 0,
+        "mailbox_max_message_kb": 0
+      },
+      "suspended": true
+    }
+  }
+}

@@ -1,0 +1,33 @@
+;; shadow-cljs configuration for ap2p-server.
+;; All dependencies are vendored locally under vendor/ and test-vendor/
+;; (no external git coordinates).
+{:deps {:aliases [:dev]}
+ :builds
+ {:node-test {:target :node-test
+              :output-to "target/node-test.js"
+              :ns-regexp "-test$"
+              :autorun true}
+
+  ;; Unified single-port community node:
+  :server {:target :node-script
+           :main ap2p-services.server-main/main
+           :output-to "target/ap2p-server.js"}
+
+  ;; Standalone split programs:
+  :signal {:target :node-script
+           :main ap2p-services.signal-main/main
+           :output-to "target/signal.js"}
+  :relay {:target :node-script
+          :main ap2p-services.relay-main/main
+          :output-to "target/relay.js"}
+  :mailbox {:target :node-script
+            :main ap2p-services.mailbox-main/main
+            :output-to "target/mailbox.js"}
+  :pin {:target :node-script
+        :main ap2p-services.pin-main/main
+        :output-to "target/pin.js"}
+
+  ;; Offline README examples:
+  :examples {:target :node-script
+             :main ap2p-services.examples/main
+             :output-to "target/examples.js"}}}

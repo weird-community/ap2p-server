@@ -1,0 +1,71 @@
+{
+  "turn": {
+    "secret": "0123456789abcdef0123456789abcdef",
+    "realm": "example.com",
+    "ttl": 3600,
+    "urls": [
+      "stun:p2p.example.com:3478",
+      "turn:p2p.example.com:3478?transport=udp",
+      "turn:p2p.example.com:3478?transport=tcp"
+    ]
+  },
+  "limits": {
+    "messages_per_sec": 120,
+    "message_burst": 500,
+    "max_frame_bytes": 131072,
+    "app_messages_per_sec": 9000,
+    "node_messages_per_sec": 20000,
+    "max_conns_per_app": 5000,
+    "upgrades_per_ip_per_sec": 10,
+    "max_refused_frames": 50,
+    "min_frame_charge_bytes": 16,
+    "peerjs_queue_messages": 32,
+    "peerjs_queues_per_app": 64
+  },
+  "apps": {
+    "app-bare": {
+      "hosts": [
+        "bare.example.com"
+      ],
+      "origins": [],
+      "limits": {
+        "max_rooms": 0,
+        "max_room_peers": 0,
+        "max_conns_per_ip": 0,
+        "max_bytes_per_sec": 0,
+        "messages_per_sec": 0,
+        "message_burst": 0
+      }
+    },
+    "app-full": {
+      "hosts": [
+        "*.wild.customer.example",
+        "chat.customer.example",
+        "chat.example.com"
+      ],
+      "origins": [
+        "https://chat.example.com",
+        "*.example.com"
+      ],
+      "limits": {
+        "max_rooms": 500,
+        "max_room_peers": 16,
+        "max_conns_per_ip": 20,
+        "max_bytes_per_sec": 262144,
+        "messages_per_sec": 60,
+        "message_burst": 90
+      },
+      "relay": {
+        "peer_id": "12D3KooWRNu9R82AP62eXkL4qwc7FPoGeP7v6vKRGJAD2QFTGXmq"
+      },
+      "mailbox": {
+        "ttl_hours": 72,
+        "max_mb": 512,
+        "max_message_kb": 128,
+        "mint_ip_per_min": 30,
+        "mint_app_per_min": 900,
+        "open_mint": false
+      }
+    }
+  }
+}

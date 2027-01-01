@@ -1,0 +1,106 @@
+services:
+  ap2p-server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "none"
+    environment:
+      AP2P_HOST: "${AP2P_HOST:-p2p.example.com}"
+      AP2P_ORIGINS: "${AP2P_ORIGINS:-}"
+      AP2P_SECRET: "${AP2P_SECRET:?Set AP2P_SECRET in .env}"
+      AP2P_TRUSTED_PROXIES: "private"
+      AP2P_OPEN_MINT: "${AP2P_OPEN_MINT:-false}"
+      AP2P_PINS_ENABLED: "${AP2P_PINS_ENABLED:-false}"
+      AP2P_PIN_OPEN_MINT: "${AP2P_PIN_OPEN_MINT:-false}"
+      AP2P_TURN_REALM: "${AP2P_TURN_REALM:-turn.example.com}"
+      AP2P_TURN_URLS: "${AP2P_TURN_URLS:-turn:turn.example.com:3478?transport=udp}"
+    volumes:
+      - ap2p-data:/var/lib/ap2p/data
+      # Uncomment to mount an explicit multi-app config file:
+      # - ./ap2p.json:/etc/ap2p/ap2p.json:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9020/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      ap2p-server:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "none"
+    environment:
+      AP2P_HOST: "${AP2P_HOST:-p2p.example.com}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  coturn:
+    image: coturn/coturn:4.6
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: "none"
+    ports:
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+      - "49152-49407:49152-49407/udp"
+    environment:
+      AP2P_TURN_REALM: "${AP2P_TURN_REALM:-turn.example.com}"
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+      # Generated 0600 file containing ONLY the domain-separated TURN subkey:
+      # static-auth-secret=<output of: node target/ap2p-server.js -print-turn-secret>
+      - ./turn-secret.conf:/etc/coturn/turn-secret.conf:ro
+    # coturn accepts only a single -c config path (last wins), so merge both
+    # files into tmpfs with 0600 permissions and fail closed if unreadable.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -eu
+        test -r /etc/coturn/turnserver.conf
+        test -r /etc/coturn/turn-secret.conf
+        umask 077
+        cat /etc/coturn/turnserver.conf /etc/coturn/turn-secret.conf > /tmp/turnserver.conf
+        exec turnserver -c /tmp/turnserver.conf --realm="$$AP2P_TURN_REALM"
+
+volumes:
+  ap2p-data:
+  caddy-data:
+  caddy-config:

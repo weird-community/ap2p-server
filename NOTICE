@@ -1,0 +1,9 @@
+ap2p
+Copyright 2026 The ap2p Authors
+
+Licensed under the Apache License, Version 2.0.
+
+Third-party notices:
+- vendor/promesa-patch-cljs/src/promesa_patch_cljs/promise.js is derived from
+  promesa 12.0.1 (BSD-2-Clause, Copyright (c) Andrey Antukh).
+  See vendor/promesa-patch-cljs/LICENSE.

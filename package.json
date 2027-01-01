@@ -1,0 +1,29 @@
+{
+  "name": "ap2p-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone self-hosted AP2P community node (WebSocket signaling, compat dialects, libp2p circuit relay v2, offline mailbox, and encrypted CAR/CID pin store)",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "bash run-tests.sh",
+    "build": "npx shadow-cljs release server signal relay mailbox pin"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.0.3",
+    "ws": "8.23.1",
+    "libp2p": "3.5.1",
+    "@libp2p/websockets": "10.1.25",
+    "@libp2p/noise": "17.0.7",
+    "@libp2p/yamux": "8.0.7",
+    "@libp2p/circuit-relay-v2": "4.2.17",
+    "@libp2p/identify": "4.1.18",
+    "@libp2p/ping": "3.1.17",
+    "@libp2p/gossipsub": "17.2.1",
+    "@libp2p/crypto": "5.2.0",
+    "@multiformats/multiaddr": "13.0.3"
+  },
+  "devDependencies": {
+    "shadow-cljs": "2.28.23",
+    "source-map-support": "0.5.21"
+  }
+}

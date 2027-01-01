@@ -1,0 +1,11 @@
+node_modules/
+target/
+.shadow-cljs/
+.cpcache/
+.nrepl-port
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+ap2p.json
+deploy/turn-secret.conf
